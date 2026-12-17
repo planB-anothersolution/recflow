@@ -1,5 +1,6 @@
 {
   "name": "デモ: CSVの会員を一括登録して、一覧を全ページ取得する",
+  "serve": "site",
   "vars": {
     "baseUrl": "http://localhost:8787",
     "user": "demo",

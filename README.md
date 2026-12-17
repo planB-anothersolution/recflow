@@ -19,6 +19,10 @@ Node.js から **分岐・ループ・CSV 駆動・値の抽出・エラー処�
                   recflow run ──▶ out/20261114_223000/results.csv, *.png
 ```
 
+## デモ動画（1分）
+
+▶ [recflow Studio で組み立てて実行するまで](docs/recflow-studio-demo.mp4)（ログイン → CSV の会員を一括登録 → 結果の確認）
+
 ## ガイド
 
 | | |
@@ -101,6 +105,7 @@ Recorder の JSON を直接渡すと、その録画だけを再生します: `no
 {
   "name": "シナリオ名",
   "vars": { "baseUrl": "https://...", "password": "{{env.MY_PASSWORD}}" },  // 環境変数も参照可
+  "serve": "site",                     // （任意）このフォルダを localhost で配信してから実行
   "blocks": { "共通処理": [ ... ] },   // call で呼べるサブルーチン
   "timeout": 5000,                     // 要素待ちの既定タイムアウト
   "steps": [ ... ]

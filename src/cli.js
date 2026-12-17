@@ -87,11 +87,13 @@ async function cmdRun(args) {
     ? { name: json.title, steps: [{ flow: path.basename(file) }] }
     : json;
 
+  // 配信するフォルダ: --serve か、シナリオの "serve"（シナリオからの相対パス）
+  const serveDir = args.serve || (scenario.serve ? path.resolve(path.dirname(file), scenario.serve) : null);
   let server;
-  if (args.serve) {
+  if (serveDir) {
     const port = args.port || 8787;
-    server = await serveStatic(args.serve, port);
-    console.log(`🌐 ${args.serve} を http://localhost:${port}/ で配信中`);
+    server = await serveStatic(serveDir, port);
+    console.log(`🌐 ${args.serve || scenario.serve} を http://localhost:${port}/ で配信中`);
   }
 
   let browser; let page;
@@ -103,6 +105,7 @@ async function cmdRun(args) {
     console.log(`🧭 ${launched.info}`);
     [page] = await browser.pages();
     if (!page) page = await browser.newPage();
+    if (args.headful) await page.bringToFront().catch(() => {});  // 画面に表示するときは前面へ
   }
 
   console.log(`▶ ${scenario.name || file}${args.dryRun ? ' (dry-run)' : ''}\n`);
