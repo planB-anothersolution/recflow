@@ -1,0 +1,124 @@
+{
+  "title": "会員登録1件",
+  "steps": [
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/氏名"
+        ],
+        [
+          "#name"
+        ],
+        [
+          "xpath///*[@id=\"name\"]"
+        ],
+        [
+          "pierce/#name"
+        ]
+      ],
+      "offsetY": 18,
+      "offsetX": 140
+    },
+    {
+      "type": "change",
+      "value": "{{row.name}}",
+      "selectors": [
+        [
+          "aria/氏名"
+        ],
+        [
+          "#name"
+        ],
+        [
+          "xpath///*[@id=\"name\"]"
+        ],
+        [
+          "pierce/#name"
+        ]
+      ],
+      "target": "main"
+    },
+    {
+      "type": "change",
+      "value": "{{row.email}}",
+      "selectors": [
+        [
+          "aria/メールアドレス"
+        ],
+        [
+          "#email"
+        ],
+        [
+          "xpath///*[@id=\"email\"]"
+        ],
+        [
+          "pierce/#email"
+        ]
+      ],
+      "target": "main"
+    },
+    {
+      "type": "change",
+      "value": "{{row.plan}}",
+      "selectors": [
+        [
+          "aria/プラン"
+        ],
+        [
+          "#plan"
+        ],
+        [
+          "xpath///*[@id=\"plan\"]"
+        ],
+        [
+          "pierce/#plan"
+        ]
+      ],
+      "target": "main"
+    },
+    {
+      "type": "change",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/利用規約に同意する"
+        ],
+        [
+          "#agree"
+        ],
+        [
+          "xpath///*[@id=\"agree\"]"
+        ],
+        [
+          "pierce/#agree"
+        ]
+      ],
+      "value": "on"
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        [
+          "aria/登録"
+        ],
+        [
+          "#form > button"
+        ],
+        [
+          "xpath///*[@id=\"form\"]/button"
+        ],
+        [
+          "pierce/#form > button"
+        ],
+        [
+          "text/登録"
+        ]
+      ],
+      "offsetY": 19,
+      "offsetX": 30
+    }
+  ]
+}

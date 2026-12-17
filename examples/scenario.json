@@ -1,0 +1,66 @@
+{
+  "name": "デモ: CSVの会員を一括登録して、一覧を全ページ取得する",
+  "vars": {
+    "baseUrl": "http://localhost:8787",
+    "user": "demo",
+    "password": "{{env.DEMO_PASSWORD || 'pass123'}}",
+    "collected": []
+  },
+  "blocks": {
+    "記録して次へ": [
+      { "appendCsv": { "file": "results.csv", "row": {
+          "氏名": "{{row.name}}", "メール": "{{row.email}}", "結果": "{{status}}", "会員ID/理由": "{{detail}}" } } }
+    ]
+  },
+  "steps": [
+    { "log": "1) ログイン（Recorder で録画した flow をそのまま再生）" },
+    { "flow": "flows/login.tmpl.json" },
+
+    { "if": { "exists": "#error", "timeout": 1500 },
+      "then": [
+        { "screenshot": "login-failed.png" },
+        { "stop": "ログインできませんでした" }
+      ] },
+
+    { "log": "2) CSV の行ごとに登録フォームを入力" },
+    { "forEach": "data/members.csv", "as": "row", "continueOnError": true,
+      "do": [
+        { "if": "row.plan === 'enterprise'",
+          "then": [ { "log": "Enterprise プランなので備考を残す: {{row.name}}" } ] },
+
+        { "flow": "flows/register.tmpl.json" },
+
+        { "waitFor": { "any": [ { "exists": "#member-id" }, { "exists": ".field-error" } ] }, "timeout": 5000 },
+
+        { "if": { "exists": "#member-id" },
+          "then": [
+            { "extract": { "selector": "#member-id", "as": "memberId" } },
+            { "set": { "status": "OK", "detail": "{{memberId}}" } },
+            { "call": "記録して次へ" },
+            { "click": "#again" }
+          ],
+          "else": [
+            { "extract": { "selector": ".field-error", "as": "reason" } },
+            { "set": { "status": "NG", "detail": "{{reason}}" } },
+            { "call": "記録して次へ" },
+            { "screenshot": "ng/{{index}}-{{row.name}}.png" }
+          ] }
+      ] },
+
+    { "log": "3) 一覧を最後のページまで読む（ページ送りのループ）" },
+    { "goto": "{{baseUrl}}/list.html" },
+    { "repeat": 20, "do": [
+        { "waitFor": "#members tbody tr" },
+        { "extract": { "table": "#members", "as": "pageRows" } },
+        { "set": { "collected": "{{ collected.concat(pageRows) }}" } },
+        { "log": "{{pageRows.length}} 件取得（累計 {{collected.length}} 件）" },
+        { "break": true, "when": { "exists": "#next[disabled]" } },
+        { "click": "#next" }
+      ] },
+
+    { "writeJson": { "file": "members.json", "data": "{{collected}}" } },
+    { "appendCsv": { "file": "members.csv", "rows": "{{collected}}" } },
+    { "screenshot": "list-last-page.png" },
+    { "log": "おわり: 一覧から {{collected.length}} 件を書き出しました" }
+  ]
+}

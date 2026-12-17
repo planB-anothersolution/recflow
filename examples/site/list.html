@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>会員一覧</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <h1>会員一覧</h1>
+  <table id="members">
+    <thead><tr><th>会員ID</th><th>氏名</th><th>メール</th><th>プラン</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <nav>
+    <button id="prev" type="button">前へ</button>
+    <span id="pager"></span>
+    <button id="next" type="button">次へ</button>
+  </nav>
+  <script>
+    // 既存データ + このブラウザで登録したデータ。1ページ5件（SPA的にページ送り）
+    const seed = Array.from({ length: 7 }, (_, i) => ({
+      id: 'M-0' + (901 + i), name: ['青木','井上','上田','江藤','岡本','加藤','木村'][i] + ' 既存',
+      email: `old${i + 1}@example.com`, plan: ['free','pro'][i % 2],
+    }));
+    const all = seed.concat(JSON.parse(localStorage.getItem('members') || '[]'));
+    const per = 5; let page = 0;
+    const pages = Math.max(1, Math.ceil(all.length / per));
+    function draw() {
+      const tb = document.querySelector('#members tbody');
+      tb.innerHTML = '';
+      // 非同期に描画される一覧を模して少し遅らせる
+      setTimeout(() => {
+        tb.innerHTML = all.slice(page * per, page * per + per)
+          .map((m) => `<tr><td>${m.id}</td><td>${m.name}</td><td>${m.email}</td><td>${m.plan}</td></tr>`).join('');
+      }, 200);
+      document.getElementById('pager').textContent = `${page + 1} / ${pages}`;
+      document.getElementById('prev').disabled = page === 0;
+      document.getElementById('next').disabled = page >= pages - 1;
+    }
+    document.getElementById('next').onclick = () => { page++; draw(); };
+    document.getElementById('prev').onclick = () => { page--; draw(); };
+    draw();
+  </script>
+</body>
+</html>

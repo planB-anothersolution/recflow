@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>会員登録</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <h1>会員登録</h1>
+  <p><a href="list.html">会員一覧へ</a></p>
+  <form id="form">
+    <label for="name">氏名</label>
+    <input id="name" type="text">
+    <label for="email">メールアドレス</label>
+    <input id="email" type="text">
+    <label for="plan">プラン</label>
+    <select id="plan">
+      <option value="">選択してください</option>
+      <option value="free">Free</option>
+      <option value="pro">Pro</option>
+      <option value="enterprise">Enterprise</option>
+    </select>
+    <label class="check"><input id="agree" type="checkbox"> 利用規約に同意する</label>
+    <button type="submit">登録</button>
+  </form>
+  <div id="msg"></div>
+  <script>
+    if (!sessionStorage.getItem('login')) location.href = 'login.html';
+    const $ = (id) => document.getElementById(id);
+    const members = () => JSON.parse(localStorage.getItem('members') || '[]');
+
+    $('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      $('msg').innerHTML = '';
+      const name = $('name').value.trim();
+      const email = $('email').value.trim();
+      const plan = $('plan').value;
+      const err = !name ? '氏名を入力してください'
+        : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'メールアドレスの形式が正しくありません'
+        : !plan ? 'プランを選択してください'
+        : !$('agree').checked ? '利用規約に同意してください' : null;
+      if (err) {
+        $('msg').innerHTML = `<p class="field-error">${err}</p>`;
+        return;
+      }
+      // サーバー処理っぽい遅延
+      $('form').querySelector('button').disabled = true;
+      setTimeout(() => {
+        const list = members();
+        const id = 'M-' + String(1001 + list.length);
+        list.push({ id, name, email, plan, at: new Date().toLocaleString('ja-JP') });
+        localStorage.setItem('members', JSON.stringify(list));
+        $('form').style.display = 'none';
+        $('msg').innerHTML = `<div id="result">登録完了：会員ID <b id="member-id">${id}</b>
+          <br><button type="button" id="again">続けて登録</button></div>`;
+        $('again').onclick = () => {
+          $('form').reset();
+          $('form').querySelector('button').disabled = false;
+          $('form').style.display = '';
+          $('msg').innerHTML = '';
+        };
+      }, 400);
+    });
+  </script>
+</body>
+</html>

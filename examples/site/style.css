@@ -1,0 +1,11 @@
+body { font-family: system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #222; }
+h1 { font-size: 22px; }
+label { display: block; margin: 12px 0 4px; font-weight: 600; }
+input[type=text], input[type=email], input[type=password], select { width: 100%; padding: 8px; font-size: 15px; box-sizing: border-box; }
+.check { display: flex; gap: 6px; align-items: center; font-weight: normal; }
+button { margin-top: 16px; padding: 8px 20px; font-size: 15px; cursor: pointer; }
+.error, .field-error { color: #c0392b; margin-top: 12px; }
+#result { background: #eafaf1; border: 1px solid #27ae60; padding: 12px; margin-top: 16px; }
+table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+nav { margin-top: 12px; display: flex; gap: 8px; align-items: center; }

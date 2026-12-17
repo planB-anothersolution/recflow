@@ -1,0 +1,91 @@
+{
+  "title": "ログイン",
+  "steps": [
+    {
+      "type": "setViewport",
+      "width": 1280,
+      "height": 800,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false,
+      "isLandscape": false
+    },
+    {
+      "type": "navigate",
+      "url": "http://localhost:8787/login.html",
+      "assertedEvents": [
+        {
+          "type": "navigation",
+          "url": "http://localhost:8787/login.html",
+          "title": "デモ社内システム - ログイン"
+        }
+      ]
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        ["aria/ユーザー名"],
+        ["#user"],
+        ["xpath///*[@id=\"user\"]"],
+        ["pierce/#user"]
+      ],
+      "offsetY": 17,
+      "offsetX": 120
+    },
+    {
+      "type": "change",
+      "value": "demo",
+      "selectors": [
+        ["aria/ユーザー名"],
+        ["#user"],
+        ["xpath///*[@id=\"user\"]"],
+        ["pierce/#user"]
+      ],
+      "target": "main"
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        ["aria/パスワード"],
+        ["#password"],
+        ["xpath///*[@id=\"password\"]"],
+        ["pierce/#password"]
+      ],
+      "offsetY": 15,
+      "offsetX": 98
+    },
+    {
+      "type": "change",
+      "value": "pass123",
+      "selectors": [
+        ["aria/パスワード"],
+        ["#password"],
+        ["xpath///*[@id=\"password\"]"],
+        ["pierce/#password"]
+      ],
+      "target": "main"
+    },
+    {
+      "type": "click",
+      "target": "main",
+      "selectors": [
+        ["aria/ログイン"],
+        ["#login > button"],
+        ["xpath///*[@id=\"login\"]/button"],
+        ["pierce/#login > button"],
+        ["text/ログイン"]
+      ],
+      "offsetY": 20,
+      "offsetX": 41,
+      "assertedEvents": [
+        {
+          "type": "navigation",
+          "url": "http://localhost:8787/register.html",
+          "title": "会員登録"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Windows のバッチ・PowerShell・C# は CRLF のまま保つ
+*.cmd -text
+*.ps1 -text
+*.cs  -text
+*.mp4 binary

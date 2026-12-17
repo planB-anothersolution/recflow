@@ -1,0 +1,16 @@
+# 実行結果・ログ
+examples/out/
+out/
+run-log.txt
+build-log.txt
+tools/prepare-log.txt
+tools/cache/
+
+# prepare-offline が用意するもの（大きいのでリポジトリには入れない）
+runtime/
+studio/lib/
+*.exe
+*.dll
+dist/
+node_modules/
+package-lock.json
