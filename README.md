@@ -1,7 +1,39 @@
 # recflow
 
-Chrome DevTools の **Recorder** で録画した JSON を「部品」として、
-Node.js から **分岐・ループ・CSV 駆動・値の抽出・エラー処理** を組み合わせて実行する、軽量な RPA ランナーです。
+<p align="center">
+  <img src="docs/images/title.png" width="760" alt="Chrome専用RPAソフト、作ってみた recflow Studio">
+</p>
+
+**Chrome の Recorder で録った操作を「部品」にして、分岐・ループ・CSV の繰り返し付きの自動化を組み立てる RPA ツールです。**
+npm もインストールも不要。Windows 標準の部品だけで、職場の PC でも動きます。
+
+| できること | |
+|---|---|
+| 🎥 **録る** | Chrome に最初から入っている Recorder で、普段どおり操作して JSON に書き出す |
+| 🔁 **使い回す** | 入力値を `{{row.name}}` の枠に変えて、CSV の行の数だけ繰り返す |
+| 🔀 **組み立てる** | 条件分岐・繰り返し・エラー処理を、GUI のブロックをドラッグして積む |
+| ▶ **実行する** | ボタン1つで Chrome / Edge が動き、結果 CSV とスクショを保存 |
+| 📦 **持ち込む** | Node.js 同梱の ZIP を展開するだけ。npm・管理者権限は不要 |
+
+## デモ（1分）
+
+<p align="center">
+  <img src="docs/images/demo.gif" width="860" alt="recflow Studio のデモ：ブロックで組み立てて、CSV の会員を一括登録する">
+</p>
+
+ログインの録画 → CSV の行ごとに会員登録 → 成功／失敗で分岐、をブロックで組み立てて実行するまで。
+（音声なし・高画質版：[docs/recflow-studio-demo.mp4](docs/recflow-studio-demo.mp4)）
+
+## 図で見る
+
+| | |
+|---|---|
+| <img src="docs/images/recorder.png" alt="Recorder は Chrome に最初から入っている操作の録画機"> | <img src="docs/images/variables.png" alt="値を {{ }} の枠に変えると、録画を何件でも使える"> |
+| <img src="docs/images/branch.png" alt="分岐の基本形は「あるか」と「どちらが出たか」の2つ"> | <img src="docs/images/loops.png" alt="ループは3種類。どれも止まる条件か上限を必ず持たせる"> |
+| <img src="docs/images/studio-steps.png" alt="Studio：5ステップで自動化が組み上がる"> | <img src="docs/images/blocks-json.png" alt="1ブロック = JSON の1ステップ"> |
+| <img src="docs/images/engine.png" alt="エンジンは JSON の形を見て、対応する処理を呼ぶだけ"> | <img src="docs/images/offline.png" alt="ZIP には npm なしで動く部品だけが入っている"> |
+
+## 特長
 
 - **npm 不要**: puppeteer-core を1ファイル（`vendor/puppeteer-core.mjs`）にまとめて同梱。Node.js の `node.exe` があれば動く
 - **ブラウザは PC の Chrome / Edge** を自動で探して使う（ダウンロード不要）
@@ -18,10 +50,6 @@ Node.js から **分岐・ループ・CSV 駆動・値の抽出・エラー処�
                           ▼
                   recflow run ──▶ out/20261114_223000/results.csv, *.png
 ```
-
-## デモ動画（1分）
-
-▶ [recflow Studio で組み立てて実行するまで](docs/recflow-studio-demo.mp4)（ログイン → CSV の会員を一括登録 → 結果の確認）
 
 ## ガイド
 

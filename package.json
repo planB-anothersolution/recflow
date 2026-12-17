@@ -1,6 +1,6 @@
 {
   "name": "recflow",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Chrome DevTools Recorder の JSON を部品にして、分岐・ループ・CSV駆動のシナリオを Node.js + Puppeteer で実行する軽量 RPA（npm 不要: vendor/puppeteer-core.mjs 同梱）",
   "type": "module",
   "bin": {
