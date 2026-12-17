@@ -5,12 +5,13 @@ Node.js から **分岐・ループ・CSV 駆動・値の抽出・エラー処�
 
 - **npm 不要**: puppeteer-core を1ファイル（`vendor/puppeteer-core.mjs`）にまとめて同梱。Node.js の `node.exe` があれば動く
 - **ブラウザは PC の Chrome / Edge** を自動で探して使う（ダウンロード不要）
+- **GUI（recflow Studio）**: C# 5（Windows 標準の csc.exe）+ WebView2。録画の変数化と、分岐・ループの組み立てを画面で
 - 録画を撮り直しても、シナリオ側（分岐やループ）はそのまま使える
 - 実行ごとに `out/<日時>/` へ結果 CSV・スクショ・エラー画面を保存
 
 ```
  Recorder で録画 ──▶ flows/*.json（部品）
-                          │  {{変数}} に置き換え（templatize）
+                          │  {{変数}} に置き換え（Studio の「録画を取り込む」）
                           ▼
  scenario.json  ──  if / forEach(CSV) / while / repeat / try / call
                           │
@@ -24,12 +25,14 @@ Node.js から **分岐・ループ・CSV 駆動・値の抽出・エラー処�
 |---|---|
 | [01. 録画の変数化](docs/01-録画の変数化.md) | 録画の入力値を `{{row.name}}` のような枠にする方法と仕組み |
 | [02. 分岐とループの仕組み](docs/02-分岐とループの仕組み.md) | puppeteer とエンジンの役割分担。素の puppeteer での書き方（`examples/plain-puppeteer.mjs`） |
+| [04. Studio](docs/04-Studio.md) | GUI の使い方と仕組み |
 
 ## 動かし方
 
 | 状況 | 方法 |
 |---|---|
 | デモ | `node src\cli.js run examples\scenario.json --serve examples\site --headful` |
+| GUI | `RecflowStudio.exe`（無ければ `studio\build-studio.cmd` でビルド） |
 | コマンド | `node src\cli.js run シナリオ.json --headful` |
 
 Chrome の場所を指定したいときは `--chrome "C:\...\chrome.exe"`（または環境変数 `CHROME_PATH`）。
@@ -183,6 +186,7 @@ Recorder の JSON を直接渡すと、その録画だけを再生します: `no
 ## ファイル構成
 
 ```
+RecflowStudio.exe     GUI（studio\build-studio.cmd でビルド）
 src/
   cli.js              コマンド（run / inspect / templatize）
   engine.js           シナリオの解釈（制御構文・抽出・条件）
@@ -193,8 +197,14 @@ src/
   csv.js              CSV 読み書き（依存なし）
 vendor/
   puppeteer-core.mjs  puppeteer-core 25 を1ファイルにまとめたもの（Apache-2.0）
+studio/
+  src/RecflowStudio.cs  C# 5 のホスト（WinForms + WebView2）
+  ui/                   画面（HTML / CSS / JS、ビルド不要）
+  build-studio.cmd      csc.exe でビルド
+  lib/                  WebView2 の DLL（NuGet の Microsoft.Web.WebView2 から）
 docs/                 ガイド
 examples/             デモのシナリオ・録画・CSV・Web ページ、素の puppeteer の例
+tests/                Studio 画面の自動テスト
 ```
 
 ## 対応している Recorder のステップ

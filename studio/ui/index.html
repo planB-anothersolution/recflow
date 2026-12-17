@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>recflow Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">recflow <b>Studio</b></div>
+    <div class="file" id="fileName">(新規シナリオ)</div>
+    <div class="spacer"></div>
+    <button id="btnNew" title="新しいシナリオ">新規</button>
+    <button id="btnOpen" title="シナリオ(.json)を開く">開く</button>
+    <button id="btnSave" title="上書き保存 (Ctrl+S)">保存</button>
+    <button id="btnSaveAs">名前を付けて保存</button>
+    <span class="sep"></span>
+    <button id="btnImport" class="accent" title="Chrome Recorder の JSON を取り込んで変数化する">⏺ 録画を取り込む</button>
+    <span class="sep"></span>
+    <label class="check"><input type="checkbox" id="optHeadful" checked> ブラウザを表示</label>
+    <label class="check" title="各操作の間に待ちを入れて目で追えるようにする"><input type="checkbox" id="optSlow"> ゆっくり</label>
+    <button id="btnRun" class="run" title="保存して実行 (F5)">▶ 実行</button>
+    <button id="btnStop" class="stop" disabled>■ 停止</button>
+  </header>
+
+  <main>
+    <aside id="palette">
+      <div class="hint">ドラッグして右に置くか、クリックで「選択中のブロックの下」に追加</div>
+    </aside>
+
+    <section id="center">
+      <nav class="tabs">
+        <button data-tab="flow" class="on">フロー</button>
+        <button data-tab="vars">変数</button>
+        <button data-tab="json">JSON</button>
+      </nav>
+      <div id="tab-flow" class="tab on">
+        <div class="scenario-name">
+          <label>シナリオ名 <input id="scenarioName" type="text" placeholder="例: 会員の一括登録"></label>
+        </div>
+        <div id="tree"></div>
+        <button id="btnAddBlockDef" class="ghost">＋ サブルーチン（ブロック）を追加</button>
+      </div>
+      <div id="tab-vars" class="tab">
+        <p class="muted">シナリオ全体で使う変数です。値には <code>{{env.名前}}</code> で環境変数も使えます（パスワードはここに直接書かず環境変数で）。</p>
+        <table class="kv" id="varsTable"></table>
+        <button id="btnAddVar" class="ghost">＋ 変数を追加</button>
+      </div>
+      <div id="tab-json" class="tab">
+        <p class="muted">シナリオの中身そのものです。直接編集して「反映」もできます。</p>
+        <textarea id="jsonText" spellcheck="false"></textarea>
+        <div class="row"><button id="btnJsonApply">反映</button><span id="jsonErr" class="err"></span></div>
+      </div>
+    </section>
+
+    <aside id="props">
+      <div class="empty">ブロックを選ぶと、ここで設定できます</div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="log-head">
+      <span>実行ログ</span>
+      <span id="runState" class="muted"></span>
+      <div class="spacer"></div>
+      <button id="btnOpenOut" class="ghost small" title="結果フォルダ(out)を開く">結果フォルダを開く</button>
+      <button id="btnClearLog" class="ghost small">クリア</button>
+    </div>
+    <pre id="log"></pre>
+  </footer>
+
+  <!-- 録画の取り込み（変数化） -->
+  <div id="importDlg" class="modal" hidden>
+    <div class="dialog">
+      <div class="dlg-head">
+        <b>録画の取り込み</b> <span id="impFile" class="muted"></span>
+        <div class="spacer"></div>
+        <button id="impClose" class="ghost">×</button>
+      </div>
+      <div class="dlg-body">
+        <ol class="steps-help">
+          <li>録画で入力した値のうち、<b>毎回変えたいもの</b>に変数名を入れます（例: <code>row.name</code>）。空欄の値は録画のまま固定です。</li>
+          <li>CSV を選ぶと、<b>CSV の1行目と同じ値</b>を入力していた箇所に、自動で <code>row.列名</code> が入ります。</li>
+          <li>チェックボックスのクリックは、2回目に外れないよう「チェックを入れる」に変換できます。</li>
+        </ol>
+        <div class="row">
+          <button id="impPickCsv" class="ghost">CSV を選んで自動入力…</button>
+          <span id="impCsvInfo" class="muted"></span>
+        </div>
+        <table class="imp" id="impTable"></table>
+      </div>
+      <div class="dlg-foot">
+        <label>保存名 <input id="impSaveName" type="text" style="width:280px"></label>
+        <div class="spacer"></div>
+        <label class="check"><input type="checkbox" id="impAdd" checked> シナリオに追加する</label>
+        <button id="impSave" class="accent">変数化して保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="host.js"></script>
+  <script src="blocks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
