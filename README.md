@@ -25,16 +25,19 @@ Node.js から **分岐・ループ・CSV 駆動・値の抽出・エラー処�
 |---|---|
 | [01. 録画の変数化](docs/01-録画の変数化.md) | 録画の入力値を `{{row.name}}` のような枠にする方法と仕組み |
 | [02. 分岐とループの仕組み](docs/02-分岐とループの仕組み.md) | puppeteer とエンジンの役割分担。素の puppeteer での書き方（`examples/plain-puppeteer.mjs`） |
+| [03. オフライン導入](docs/03-オフライン導入.md) | npm なしで職場に持ち込む ZIP の作り方 |
 | [04. Studio](docs/04-Studio.md) | GUI の使い方と仕組み |
 
 ## 動かし方
 
 | 状況 | 方法 |
 |---|---|
-| デモ | `node src\cli.js run examples\scenario.json --serve examples\site --headful` |
+| 持ち込み用 ZIP を作る（自宅などネットあり） | `tools\prepare-offline.cmd` → `dist\recflow-offline-日付.zip` |
+| デモ | `run-demo.cmd` をダブルクリック |
 | GUI | `RecflowStudio.exe`（無ければ `studio\build-studio.cmd` でビルド） |
-| コマンド | `node src\cli.js run シナリオ.json --headful` |
+| コマンド | `runtime\node\node.exe src\cli.js run シナリオ.json --headful` |
 
+`runtime\node\node.exe` が無い環境では、PATH にある `node` でも同じように動きます。
 Chrome の場所を指定したいときは `--chrome "C:\...\chrome.exe"`（または環境変数 `CHROME_PATH`）。
 
 ## まずデモを動かす
@@ -42,6 +45,8 @@ Chrome の場所を指定したいときは `--chrome "C:\...\chrome.exe"`（ま
 同梱のデモサイト（ログイン → 会員登録 → 一覧）をローカルで配信して、シナリオを実行します。
 
 ```bat
+run-demo.cmd
+rem または
 node src\cli.js run examples\scenario.json --serve examples\site --headful
 ```
 
@@ -187,6 +192,7 @@ Recorder の JSON を直接渡すと、その録画だけを再生します: `no
 
 ```
 RecflowStudio.exe     GUI（studio\build-studio.cmd でビルド）
+run-demo.cmd          デモをダブルクリックで実行
 src/
   cli.js              コマンド（run / inspect / templatize）
   engine.js           シナリオの解釈（制御構文・抽出・条件）
@@ -201,7 +207,9 @@ studio/
   src/RecflowStudio.cs  C# 5 のホスト（WinForms + WebView2）
   ui/                   画面（HTML / CSS / JS、ビルド不要）
   build-studio.cmd      csc.exe でビルド
-  lib/                  WebView2 の DLL（NuGet の Microsoft.Web.WebView2 から）
+  lib/                  WebView2 の DLL（prepare-offline が用意）
+runtime/node/         node.exe（prepare-offline が用意）
+tools/                prepare-offline.cmd / .ps1（持ち込み用 ZIP を作る）
 docs/                 ガイド
 examples/             デモのシナリオ・録画・CSV・Web ページ、素の puppeteer の例
 tests/                Studio 画面の自動テスト
